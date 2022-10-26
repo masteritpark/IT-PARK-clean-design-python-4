@@ -1,0 +1,2 @@
+class WrongZoneTypeException(Exception):
+    pass
