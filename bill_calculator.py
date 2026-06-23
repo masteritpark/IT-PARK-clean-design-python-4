@@ -1,6 +1,5 @@
 from typing import Dict
 
-from area_utils import get_area
 from exceptions import WrongZoneTypeException
 from zone import Zone
 
@@ -20,20 +19,19 @@ class BillCalculator:
     def _get_material_price(self, area: float) -> float:
         return self.MATERIAL_AREA_FACTOR * area
 
-    def _get_work_price(self, area: float, type_: str) -> float:
-        price = area * self._zone_type_work_price[type_]
+    def _get_work_price(self, area: float, zone_type: str) -> float:
+        price = area * self._zone_type_work_price[zone_type]
+
         if area < self.ONE_DAY_MAX_AREA:
             return price
+
         return price * self.MULTI_DAY_PRICE_FACTOR
 
-    def _get_zone_bill_price(self, zone: Zone) -> float:
-        area = get_area(zone)
+    def calculate_zone_bill_price(self, zone: Zone) -> float:
+        self._validate_zone(zone)
 
+        area = zone.area()
         material_price = self._get_material_price(area)
         work_price = self._get_work_price(area, zone.type)
 
         return material_price + work_price
-
-    def calculate_zone_bill_price(self, zone: Zone) -> float:
-        self._validate_zone(zone)
-        return self._get_zone_bill_price(zone)

@@ -15,3 +15,7 @@ class Zone:
         self.height = height
         self.width = width
         self.apertures = apertures or []
+
+    def area(self) -> float:
+        apertures_area = sum(aperture.area() for aperture in self.apertures)
+        return self.height * self.width - apertures_area
